@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Monse 50 Años</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #1a1a1a;
+            --light: #f9f9f9;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            text-align: center;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=2070&auto=format&fit=crop') center/cover;
+            color: white;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin: 0;
+            letter-spacing: 5px;
+        }
+
+        .date-box {
+            border-top: 2px solid white;
+            border-bottom: 2px solid white;
+            padding: 10px 20px;
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+
+        .phrase-section {
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .phrase {
+            font-style: italic;
+            font-size: 1.5rem;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Contador */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px 0;
+            background: var(--dark);
+            color: white;
+        }
+
+        .time-part {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .time-part span:first-child {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        /* Clima y Mapa */
+        .info-card {
+            margin: 20px auto;
+            max-width: 500px;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            background-color: var(--dark);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            display: inline-block;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--gold);
+        }
+
+        .weather-icon {
+            font-size: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <p>¡ESTÁS INVITADO!</p>
+        <h1>MONSE</h1>
+        <div class="date-box">25 . 04 . 2026</div>
+        <p>18:00 HRS</p>
+    </header>
+
+    <section class="phrase-section">
+        <p class="phrase">"No tengo 50, tengo 18 años con 32 de experiencia. ¡Ven a celebrar que sigo siendo la reina de la pista!"</p>
+        <p><strong>- Monse</strong></p>
+    </section>
+
+    <section class="countdown" id="timer">
+        <div class="time-part"><span id="days">00</span><span>Días</span></div>
+        <div class="time-part"><span id="hours">00</span><span>Horas</span></div>
+        <div class="time-part"><span id="minutes">00</span><span>Min</span></div>
+        <div class="time-part"><span id="seconds">00</span><span>Seg</span></div>
+    </section>
+
+    <section style="padding: 40px 20px;">
+        <div class="info-card">
+            <h3>📍 Ubicación</h3>
+            <p>Tezoantla, Hidalgo, México</p>
+            <a href="https://www.google.com/maps?q=Tezoantla,Hidalgo" target="_blank" class="btn">Abrir en Google Maps</a>
+        </div>
+
+        <div class="info-card">
+            <h3>☀️ Clima Previsto</h3>
+            <div class="weather-icon">☀️</div>
+            <p style="font-size: 2rem; margin: 10px 0;">17.2°C</p>
+            <p>Humedad: 42% | Viento: 9.1 km/h</p>
+            <hr>
+            <p><small>Se recomienda traer abrigo para la noche.</small></p>
+        </div>
+    </section>
+
+    <script>
+        // Configurar la fecha del evento
+        const eventDate = new Date("April 25, 2026 18:00:00").getTime();
+
+        const countdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = d;
+            document.getElementById("hours").innerHTML = h;
+            document.getElementById("minutes").innerHTML = m;
+            document.getElementById("seconds").innerHTML = s;
+
+            if (distance < 0) {
+                clearInterval(countdown);
+                document.getElementById("timer").innerHTML = "¡ES HOY!";
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
